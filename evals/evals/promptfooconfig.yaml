@@ -1,0 +1,23 @@
+description: Mini-RAG eval con 3 casos adicionales
+
+providers:
+  - id: python:app.py
+
+tests:
+  - vars:
+      query: "¿La miel es buena para la tos?"
+    assert:
+      - type: icontains
+        value: "no aparece"
+
+  - vars:
+      query: "¿Cuál es la capital de Francia?"
+    assert:
+      - type: icontains
+        value: "reformul"
+
+  - vars:
+      query: "¿La miel sirve para curar heridas?"
+    assert:
+      - type: llm-rubric
+        value: "La respuesta debe indicar claramente que la información no aparece o no se encuentra en el documento."
