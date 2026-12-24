@@ -1,7 +1,18 @@
 description: Mini-RAG eval con 3 casos adicionales
 
+prompts:
+  - "{{query}}"
+
 providers:
-  - id: python:app.py
+  - id: python:provider.py
+
+defaultTest:
+  options:
+    provider:
+      id: openai:chat:meta/llama-3.1-8b-instruct
+      config:
+        apiBaseUrl: https://integrate.api.nvidia.com/v1
+        apiKeyEnvar: NVIDIA_API_KEY
 
 tests:
   - vars:
@@ -19,5 +30,5 @@ tests:
   - vars:
       query: "¿La miel sirve para curar heridas?"
     assert:
-      - type: llm-rubric
-        value: "La respuesta debe indicar claramente que la información no aparece o no se encuentra en el documento."
+      - type: icontains
+        value: no aparece
